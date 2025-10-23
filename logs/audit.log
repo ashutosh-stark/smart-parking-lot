@@ -1,0 +1,2 @@
+2025-10-23 18:46:42 [http-nio-8080-exec-3] INFO  AUDIT - Vehicle entry - Vehicle: ABC123, Spot: 1, Entry Time: 2025-10-23T18:46:42.421420, Ticket ID: 1
+2025-10-23 18:48:52 [http-nio-8080-exec-7] INFO  AUDIT - Vehicle exit - Vehicle: ABC123, Spot: 1, Exit Time: 2025-10-23T18:48:52.628574, Fee: 50.0, Payment Success: true

@@ -1,0 +1,64 @@
+2025-10-22 21:03:06 [main] INFO  c.n.s.p.l.SmartParkingLotApplication - Starting SmartParkingLotApplication using Java 17.0.14 with PID 22526 (/Users/ashutosh3.pandey/Downloads/smart-parking-lot/build/classes/java/main started by ashutosh3.pandey in /Users/ashutosh3.pandey/Downloads/smart-parking-lot)
+2025-10-22 21:03:06 [main] INFO  c.n.s.p.l.SmartParkingLotApplication - No active profile set, falling back to 1 default profile: "default"
+2025-10-22 21:03:06 [main] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2025-10-22 21:03:06 [main] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Finished Spring Data repository scanning in 49 ms. Found 5 JPA repository interfaces.
+2025-10-22 21:03:07 [main] INFO  o.s.b.w.e.tomcat.TomcatWebServer - Tomcat initialized with port 8080 (http)
+2025-10-22 21:03:07 [main] INFO  o.a.catalina.core.StandardService - Starting service [Tomcat]
+2025-10-22 21:03:07 [main] INFO  o.a.catalina.core.StandardEngine - Starting Servlet engine: [Apache Tomcat/10.1.46]
+2025-10-22 21:03:07 [main] INFO  o.a.c.c.C.[Tomcat].[localhost].[/] - Initializing Spring embedded WebApplicationContext
+2025-10-22 21:03:07 [main] INFO  o.s.b.w.s.c.ServletWebServerApplicationContext - Root WebApplicationContext: initialization completed in 840 ms
+2025-10-22 21:03:07 [main] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Starting...
+2025-10-22 21:03:07 [main] INFO  com.zaxxer.hikari.pool.HikariPool - HikariPool-1 - Added connection conn0: url=jdbc:h2:mem:parkingLot user=USER
+2025-10-22 21:03:07 [main] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Start completed.
+2025-10-22 21:03:07 [main] INFO  o.h.jpa.internal.util.LogHelper - HHH000204: Processing PersistenceUnitInfo [name: default]
+2025-10-22 21:03:07 [main] INFO  org.hibernate.Version - HHH000412: Hibernate ORM core version 6.6.29.Final
+2025-10-22 21:03:07 [main] INFO  o.h.c.i.RegionFactoryInitiator - HHH000026: Second-level cache disabled
+2025-10-22 21:03:07 [main] INFO  o.s.o.j.p.SpringPersistenceUnitInfo - No LoadTimeWeaver setup: ignoring JPA class transformer
+2025-10-22 21:03:07 [main] INFO  o.hibernate.orm.connections.pooling - HHH10001005: Database info:
+	Database JDBC URL [Connecting through datasource 'HikariDataSource (HikariPool-1)']
+	Database driver: undefined/unknown
+	Database version: 2.3.232
+	Autocommit mode: undefined/unknown
+	Isolation level: undefined/unknown
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+2025-10-22 21:03:08 [main] DEBUG org.hibernate.SQL - create global temporary table HTE_parking_lot(rn_ integer not null, id bigint, address varchar(255), name varchar(255), primary key (rn_)) TRANSACTIONAL
+2025-10-22 21:03:08 [main] DEBUG org.hibernate.SQL - create global temporary table HTE_parking_ticket(is_paid boolean, rn_ integer not null, vehicle_type tinyint, fee float(53), parking_spot_id bigint, ticket_id bigint, vehicle_entry_time timestamp(6), vehicle_exit_time timestamp(6), vehicle_number varchar(255), primary key (rn_)) TRANSACTIONAL
+2025-10-22 21:03:08 [main] DEBUG org.hibernate.SQL - create global temporary table HTE_parking_spot(is_occupied boolean, is_under_maintenance boolean, rn_ integer not null, spot_type tinyint, floor_id bigint, spot_id bigint, primary key (rn_)) TRANSACTIONAL
+2025-10-22 21:03:08 [main] DEBUG org.hibernate.SQL - create global temporary table HTE_parking_floor(is_full boolean, is_under_maintenance boolean, rn_ integer not null, floor_id bigint, parking_lot_id bigint, primary key (rn_)) TRANSACTIONAL
+2025-10-22 21:03:08 [main] DEBUG org.hibernate.SQL - create global temporary table HTE_vehicle(rn_ integer not null, vehicle_type tinyint, vehicle_id bigint, vehicle_number varchar(255), primary key (rn_)) TRANSACTIONAL
+2025-10-22 21:03:08 [main] INFO  o.h.e.t.j.p.i.JtaPlatformInitiator - HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2025-10-22 21:03:08 [main] DEBUG org.hibernate.SQL - drop table if exists parking_floor cascade 
+2025-10-22 21:03:08 [main] DEBUG org.hibernate.SQL - drop table if exists parking_lot cascade 
+2025-10-22 21:03:08 [main] DEBUG org.hibernate.SQL - drop table if exists parking_spot cascade 
+2025-10-22 21:03:08 [main] DEBUG org.hibernate.SQL - drop table if exists parking_ticket cascade 
+2025-10-22 21:03:08 [main] DEBUG org.hibernate.SQL - drop table if exists vehicle cascade 
+2025-10-22 21:03:08 [main] DEBUG org.hibernate.SQL - drop sequence if exists parking_floor_seq
+2025-10-22 21:03:08 [main] DEBUG org.hibernate.SQL - drop sequence if exists parking_lot_seq
+2025-10-22 21:03:08 [main] DEBUG org.hibernate.SQL - drop sequence if exists parking_spot_seq
+2025-10-22 21:03:08 [main] DEBUG org.hibernate.SQL - drop sequence if exists parking_ticket_seq
+2025-10-22 21:03:08 [main] DEBUG org.hibernate.SQL - drop sequence if exists vehicle_seq
+2025-10-22 21:03:08 [main] DEBUG org.hibernate.SQL - create sequence parking_floor_seq start with 1 increment by 50
+2025-10-22 21:03:08 [main] DEBUG org.hibernate.SQL - create sequence parking_lot_seq start with 1 increment by 50
+2025-10-22 21:03:08 [main] DEBUG org.hibernate.SQL - create sequence parking_spot_seq start with 1 increment by 50
+2025-10-22 21:03:08 [main] DEBUG org.hibernate.SQL - create sequence parking_ticket_seq start with 1 increment by 50
+2025-10-22 21:03:08 [main] DEBUG org.hibernate.SQL - create sequence vehicle_seq start with 1 increment by 50
+2025-10-22 21:03:08 [main] DEBUG org.hibernate.SQL - create table parking_floor (is_full boolean not null, is_under_maintenance boolean not null, floor_id bigint not null, parking_lot_id bigint, primary key (floor_id))
+2025-10-22 21:03:08 [main] DEBUG org.hibernate.SQL - create table parking_lot (id bigint not null, address varchar(255), name varchar(255), primary key (id))
+2025-10-22 21:03:08 [main] DEBUG org.hibernate.SQL - create table parking_spot (is_occupied boolean not null, is_under_maintenance boolean not null, spot_type tinyint check (spot_type between 0 and 2), floor_id bigint, spot_id bigint not null, primary key (spot_id))
+2025-10-22 21:03:08 [main] DEBUG org.hibernate.SQL - create table parking_ticket (fee float(53) not null, is_paid boolean not null, vehicle_type tinyint check (vehicle_type between 0 and 2), parking_spot_id bigint, ticket_id bigint not null, vehicle_entry_time timestamp(6), vehicle_exit_time timestamp(6), vehicle_number varchar(255), primary key (ticket_id))
+2025-10-22 21:03:08 [main] DEBUG org.hibernate.SQL - create table vehicle (vehicle_type tinyint check (vehicle_type between 0 and 2), vehicle_id bigint not null, vehicle_number varchar(255), primary key (vehicle_id))
+2025-10-22 21:03:08 [main] DEBUG org.hibernate.SQL - alter table if exists parking_floor add constraint FKa4fsdtoaeuqncsdtagjvjrq0g foreign key (parking_lot_id) references parking_lot
+2025-10-22 21:03:08 [main] DEBUG org.hibernate.SQL - alter table if exists parking_spot add constraint FKjy3f96gg6lipn8cnrnysssar9 foreign key (floor_id) references parking_floor
+2025-10-22 21:03:08 [main] DEBUG org.hibernate.SQL - alter table if exists parking_ticket add constraint FKbdamvxfwr5xiddlehf7drlv9a foreign key (parking_spot_id) references parking_spot
+2025-10-22 21:03:08 [main] INFO  o.s.o.j.LocalContainerEntityManagerFactoryBean - Initialized JPA EntityManagerFactory for persistence unit 'default'
+2025-10-22 21:03:08 [main] WARN  o.s.b.a.o.j.JpaBaseConfiguration$JpaWebConfiguration - spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
+2025-10-22 21:03:08 [main] DEBUG o.s.w.s.m.m.a.RequestMappingHandlerMapping - 9 mappings in 'requestMappingHandlerMapping'
+2025-10-22 21:03:08 [main] DEBUG o.s.w.s.h.SimpleUrlHandlerMapping - Patterns [/webjars/**, /**] in 'resourceHandlerMapping'
+2025-10-22 21:03:08 [main] DEBUG o.s.w.s.m.m.a.RequestMappingHandlerAdapter - ControllerAdvice beans: 0 @ModelAttribute, 0 @InitBinder, 1 RequestBodyAdvice, 1 ResponseBodyAdvice
+2025-10-22 21:03:08 [main] DEBUG o.s.w.s.m.m.a.ExceptionHandlerExceptionResolver - ControllerAdvice beans: 0 @ExceptionHandler, 1 ResponseBodyAdvice
+2025-10-22 21:03:08 [main] INFO  o.s.b.a.h.H2ConsoleAutoConfiguration - H2 console available at '/h2-console'. Database available at 'jdbc:h2:mem:parkingLot'
+2025-10-22 21:03:08 [main] INFO  o.s.b.w.e.tomcat.TomcatWebServer - Tomcat started on port 8080 (http) with context path '/'
+2025-10-22 21:03:08 [main] INFO  c.n.s.p.l.SmartParkingLotApplication - Started SmartParkingLotApplication in 2.711 seconds (process running for 3.002)
+2025-10-22 21:53:45 [HikariPool-1 housekeeper] WARN  com.zaxxer.hikari.pool.HikariPool - HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=42m7s719ms).
+2025-10-22 23:12:58 [HikariPool-1 housekeeper] WARN  com.zaxxer.hikari.pool.HikariPool - HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=1h18m41s263ms).
