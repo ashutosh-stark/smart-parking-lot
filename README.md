@@ -13,7 +13,6 @@ A comprehensive Spring Boot application for managing parking lots with multiple 
 - **Comprehensive Logging**: Detailed audit trails and performance monitoring
 
 ### Technical Features
-- **Optimistic Locking**: Concurrent access control with version management
 - **Strategy Pattern**: Pluggable allocation and fee calculation algorithms
 - **RESTful API**: Clean REST endpoints for all operations
 - **Database Integration**: JPA/Hibernate with H2 database
