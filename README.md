@@ -20,6 +20,11 @@ A comprehensive Spring Boot application for managing parking lots with multiple 
 - **Structured Logging**: JSON-formatted logs with request tracing
 - **Exception Handling**: Comprehensive error handling and user-friendly responses
 
+### Class Diagram
+
+<img width="7959" height="3626" alt="image" src="https://github.com/user-attachments/assets/25a9126a-a1c4-481e-a23b-0446844e503e" />
+
+
 ## 📋 Prerequisites
 
 - Java 17 or higher
